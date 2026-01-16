@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdCash - දැන්වීම් බලා සල්ලි උපයන්න</title>
+    <style>
+        /* මූලික විලාසයන් සහ වර්ණ */
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff6b6b;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header සහ Nav */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-display {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: none; /* ගිණුම සෑදූ පසු පෙන්වනු ඇඟවුම */
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            width: 100%;
+        }
+
+        section {
+            display: none; /* සෑම කොටසක්ම මුලදී සඟවා තබයි */
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+        }
+
+        .btn-success { background: var(--success-color); }
+        .btn-accent { background: var(--accent-color); }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Specific Section Styles */
+        .balance-card {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* Ads Section */
+        .ad-container {
+            position: relative;
+            background: #000;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            overflow: hidden;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .ad-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .ad-overlay {
+            position: absolute;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .timer-circle {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--warning-color);
+            background: rgba(0,0,0,0.8);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px;
+        }
+
+        .ad-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.8);
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span>💰 AdCash</span>
+            </div>
+            <div class="user-display" id="headerUserName">User Name</div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="navTo('home')" id="nav-home" style="display:none;">මුල් පිටුව</a></li>
+                    <li><a href="#" onclick="navTo('ads')" id="nav-ads" style="display:none;">දැන්වීම්</a></li>
+                    <li><a href="#" onclick="navTo('withdrawal')" id="nav-withdrawal" style="display:none;">මුදල් ඉවත් ගැනීම</a></li>
+                    <li><a href="#" onclick="navTo('contact')" id="nav-contact" style="display:none;">සබඳතා</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 4. Account (පළමුව පෙන්වන කොටස) -->
+        <section id="account" class="active-section">
+            <h2>👤 ගිණුම සාදන්න</h2>
+            <p>අප සමඟ මුදල් උපයීම ආරම්භ කිරීමට පළමුව ඔබේ විස්තර ලබා දෙන්න.</p>
+            <form id="accountForm" onsubmit="createAccount(event)">
+                <div class="form-group">
+                    <label>ඔබේ නම</label>
+                    <input type="text" id="regName" required placeholder="ඔබේ සම්පූර්ණ නම">
+                </div>
+                <div class="form-group">
+                    <label>දුරකථන අංකය</label>
+                    <input type="tel" id="regPhone" required placeholder="07x xxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>වයස</label>
+                    <input type="number" id="regAge" required min="18" max="100">
+                </div>
+                <div class="form-group">
+                    <label>රැකියාවක් කරනවාද?</label>
+                    <select id="regJob">
+                        <option value="yes">ඔව්</option>
+                        <option value="no">නැත</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">ගිණුම ආරම්භ කරන්න</button>
+            </form>
+        </section>
+
+        <!-- 1. Home -->
+        <section id="home">
+            <div class="balance-card">
+                <p>ඔබේ වත්කම</p>
+                <div class="balance-amount">Rs. <span id="displayBalance">0.00</span></div>
+            </div>
+
+            <h2>🏠 මුදල් උපයන ආකාරය</h2>
+            <p>ස්වාධීනව මෙහි දැන්වීම් නරඹන අයට අපි දැන්වීම් වලින් උපයන ලාභයෙන් කොටසක් ලබා දෙන්නෙමු.</p>
+            
+            <div style="background: #eef2f3; padding: 15px; border-radius: 8px; border-left: 5px solid var(--accent-color);">
+                <h3>📢 විශේෂ විස්තර</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>එක් දැන්වීමක් බැලීමෙන් ඔබට රු. 20.00 ක් ලැබේ.</li>
+                    <li>දැන්වීම සම්පූර්ණ කිරීමට තත්පර 10 ක් බලා සිටිය යුතුය.</li>
+                    <li>අවම ඉවත් ගැනීමේ සීමාව රු. 5000.00 කි.</li>
+                </ul>
+            </div>
+            <br>
+            <div style="text-align: center;">
+                <button class="btn btn-accent" onclick="navTo('ads')">📺 ඇඩ්ස් බලන්න</button>
+            </div>
+        </section>
+
+        <!-- 2. Ads -->
+        <section id="ads">
+            <h2>📺 දැන්වීම් නරඹන්න</h2>
+            <p>පහත දැන්වීම නරඹන්න. රු. 20.00 ක් ඔබේ ගිණුමට එකතු කිරීමට තත්පර 10 ක් බලා සිටිය යුතුය.</p>
+            
+            <div class="ad-container">
+                <!-- Random seed image for visual simulation -->
+                <img src="https://picsum.photos/seed/ad123/800/400" alt="Advertisement" class="ad-image" id="currentAdImg">
+                <div class="ad-overlay">
+                    <div class="timer-circle" id="adTimer">10</div>
+                    <p>කරුණාකර දැන්වීම නිරීක්ෂණය කරන්න</p>
+                </div>
+            </div>
+
+            <div class="ad-controls">
+                <button class="btn btn-success" id="claimBtn" onclick="claimReward()" disabled>රු. 20.00 ලබා ගන්න (Claim)</button>
+                <button class="btn" id="skipBtn" onclick="resetAd()" style="display:none; background: #7f8c8d;">ඊළඟ දැන්වීම</button>
+            </div>
+            <br>
+            <div style="text-align: center; margin-top: 20px;">
+                 <button class="btn btn-accent" onclick="navTo('withdrawal')">💸 මුදල් ඉවත් ගන්න</button>
+            </div>
+        </section>
+
+        <!-- 3. Withdrawal -->
+        <section id="withdrawal">
+            <div class="balance-card">
+                <p>ඉවත් ගත හැකි මුදල</p>
+                <div class="balance-amount">Rs. <span id="withdrawBalance">0.00</span></div>
+            </div>
+
+            <h2>💸 මුදල් ඉවත් ගැනීමේ ඉල්ලීම</h2>
+            <p>මුදල් ඉවත් ගැනීමට අවම වශයෙන් රු. 5000.00 ක් තිබිය යුතුය.</p>
+
+            <form id="withdrawalForm" onsubmit="processWithdrawal(event)">
+                <div class="form-group">
+                    <label>බැංකුවේ වර්ගය</label>
+                    <select id="bankType" required>
+                        <option value="">තෝරන්න...</option>
+                        <option value="boc">Bank of Ceylon</option>
+                        <option value="peoples">People's Bank</option>
+                        <option value="sampath">Sampath Bank</option>
+                        <option value="hnb">HNB</option>
+                        <option value="commercial">Commercial Bank</option>
+                        <option value="other">වෙනත්</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>ලබා ගන්න මුදල (රු.)</label>
+                    <input type="number" id="withdrawAmount" required placeholder="5000 ට වැඩි විය යුතුය" min="5000">
+                </div>
+
+                <div class="form-group">
+                    <label>ශාඛාව (Branch)</label>
+                    <input type="text" id="bankBranch" required placeholder="උදා: කොළඹ ප්‍රධාන">
+                </div>
+
+                <div class="form-group">
+                    <label>ගිණුම් අංකය</label>
+                    <input type="text" id="accountNumber" required placeholder="xxxx-xxxx-x">
+                </div>
+
+                <button type="submit" class="btn btn-success">ඉල්ලීම යවන්න (Submit)</button>
+            </form>
+        </section>
+
+        <!-- 5. Contact -->
+        <section id="contact">
+            <h2>📞 සබඳතා කරන්න</h2>
+            <p>ඕනෑම ගැටළුවක් ඇත්නම් හෝ පැමිණිල්ලක් ඇත්නම් අපට දන්වන්න.</p>
+            
+            <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label>ඔබේ දුරකථන අංකය</label>
+                    <input type="tel" required placeholder="07x xxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>පැමිණිල්ල / පණිවිඩය</label>
+                    <textarea rows="5" required placeholder="ඔබේ පැමිණිල්ල මෙහි ලියන්න..."></textarea>
+                </div>
+                <button type="submit" class="btn">යවන්න</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 AdCash Lanka. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Secure & Trusted Earnings Platform</p>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">Message here</div>
+
+    <script>
+        // --- State Management ---
+        let userBalance = 0;
+        let userName = "";
+        let isAdRunning = false;
+        let adTimer = null;
+        let countdown = 10;
+
+        // --- Navigation Logic ---
+        function navTo(sectionId) {
+            // ඔඩ් බලන අතරතුර වෙනත් තැනට යාමෙන් වළක්වයි
+            if (isAdRunning) {
+                showToast("⚠️ ඔබ දැන් දැන්වීමක් නරඹමින් සිටියි. කරුණාකර අවසන් කරන්න.");
+                return;
+            }
+
+            // සියලුම කොටස් සඟවන්න
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+            
+            // ඉල්ලූ කොටස පෙන්වන්න
+            document.getElementById(sectionId).classList.add('active-section');
+
+            // Navbar links highlight කිරීම
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.getElementById('nav-' + sectionId);
+            if(activeLink) activeLink.classList.add('active');
+
+            // Withdrawal එකට ගිය විට balance update කිරීම
+            if(sectionId === 'withdrawal') {
+                document.getElementById('withdrawBalance').innerText = userBalance.toFixed(2);
+            }
+        }
+
+        // --- Account Creation ---
+        function createAccount(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const phone = document.getElementById('regPhone').value;
+
+            if(name && phone) {
+                userName = name;
+                
+                // Header එකේ නම පෙන්වන්න
+                document.getElementById('headerUserName').innerText = "සාදරයෙන් පිළිගනිමු, " + userName;
+                document.getElementById('headerUserName').style.display = "block";
+
+                // Nav Links පෙන්වන්න
+                ['home', 'ads', 'withdrawal', 'contact'].forEach(id => {
+                    document.getElementById('nav-' + id).style.display = "block";
+                });
+
+                showToast("✅ ගිණුම සාර්ථකව සාදන ලදි!");
+                
+                // Home එකට යන්න
+                navTo('home');
+            }
+        }
+
+        // --- Ads Logic ---
+        function navToAdsStart() {
+            // මෙය button එකෙන් call වේ, නමුත් අපි navTo('ads') භාවිතා කරමු
+            navTo('ads');
+            startAd();
+        }
+
+        // Ads button එකේ onclick එක වෙනස් කිරීම
+        document.querySelector('#home .btn-accent').onclick = function() {
+            navTo('ads');
+            startAd();
+        };
+
+        function startAd() {
+            if (isAdRunning) return;
+            isAdRunning = true;
+            countdown = 10;
+
+            // UI Reset
+            document.getElementById('adTimer').innerText = countdown;
+            document.getElementById('claimBtn').disabled = true;
+            document.getElementById('claimBtn').innerText = "කරුණාකර බලන්න...";
+            document.getElementById('skipBtn').style.display = "none";
+            document.getElementById('currentAdImg').src = "https://picsum.photos/seed/" + Math.random() + "/800/400"; // New random ad
+
+            // Timer Logic
+            adTimer = setInterval(() => {
+                countdown--;
+                document.getElementById('adTimer').innerText = countdown;
+
+                if (countdown <= 0) {
+                    clearInterval(adTimer);
+                    adFinished();
+                }
+            }, 1000);
+        }
+
+        function adFinished() {
+            document.getElementById('claimBtn').disabled = false;
+            document.getElementById('claimBtn').innerText = "රු. 20.00 ලබා ගන්න (Claim)";
+            showToast("⏱️ කාලය අවසන්! මුදල් ලබා ගන්න.");
+        }
+
+        function claimReward() {
+            userBalance += 20;
+            document.getElementById('displayBalance').innerText = userBalance.toFixed(2);
+            
+            showToast("💰 රු. 20.00 ඔබේ ගිණුමට එකතු කරන ලදී!");
+            
+            isAdRunning = false;
+            document.getElementById('skipBtn').style.display = "inline-block"; // Allow to go to next ad
+        }
+
+        function resetAd() {
+            isAdRunning = false;
+            startAd();
+        }
+
+        // --- Withdrawal Logic ---
+        function processWithdrawal(e) {
+            e.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const bank = document.getElementById('bankType').value;
+            const branch = document.getElementById('bankBranch').value;
+            const acc = document.getElementById('accountNumber').value;
+
+            if (amount < 5000) {
+                showToast("❌ මුදල් ඉවත් ගැනීමට අවම වශයෙන් රු. 5000.00 ක් තිබිය යුතුය.");
+                return;
+            }
+
+            if (amount > userBalance) {
+                showToast("❌ ඔබේ ගිණුමේ ප්‍රමාණවත් මුදලක් නැත.");
+                return;
+            }
+
+            // Success
+            userBalance -= amount;
+            document.getElementById('displayBalance').innerText = userBalance.toFixed(2);
+            document.getElementById('withdrawBalance').innerText = userBalance.toFixed(2);
+            
+            showToast("✅ ඔබේ ඉල්ලීම සාර්ථකව යවන ලදී! ඉක්මනින් බැංකු ගිණුමට යවනු ඇත.");
+            
+            // Clear form
+            document.getElementById('withdrawalForm').reset();
+        }
+
+        // --- Contact Logic ---
+        function submitContact(e) {
+            e.preventDefault();
+            showToast("✅ ඔබේ පැමිණිල්ල අපි වෙත ලැබුණා. ඉක්මනින් අමතනු ඇත.");
+            document.getElementById('contactForm').reset();
+        }
+
+        // --- Utility: Toast Notification ---
+        function showToast(message) {
+            var x = document.getElementById("toast");
+            x.innerText = message;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
